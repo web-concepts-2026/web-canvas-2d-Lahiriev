@@ -10,6 +10,7 @@ const widthElem = document.querySelector("#width")
 
 ctx.strokeStyle = colorElem.value
 ctx.lineWidth = widthElem.value
+const canvasStates = new Array();
 
 colorElem.addEventListener("change", (event) => {ctx.strokeStyle = event.target.value})
 widthElem.addEventListener("change", (event) => {ctx.lineWidth = event.target.value})
@@ -47,7 +48,7 @@ function state(onDraw, onIdle) {
     }
 
     let currentState = STATE.IDLE;
-    
+
     function handleState(event) {
         if (event.button === 0) {
             switch(event.type) {
@@ -67,6 +68,8 @@ function state(onDraw, onIdle) {
                     break;
                 case "mousedown":
                     if (currentState === STATE.IDLE) {
+                        captureCanvas();
+                        console.log(canvasStates[canvasStates.length - 1])
                         currentState = STATE.DRAW;
                     }
                     break;
@@ -78,3 +81,15 @@ function state(onDraw, onIdle) {
 
 const clearButton = document.querySelector("#clear")
 clearButton.addEventListener("click", () => ctx.clearRect(0, 0, canvas.width, canvas.height))
+
+function captureCanvas() {
+    canvasStates.push(ctx.getImageData(0,0,canvas.width,canvas.height))
+}
+
+const undoButton = document.querySelector("#undo")
+undoButton.addEventListener("click", () => {
+    if (canvasStates.length) {
+        const state = canvasStates.pop()
+        ctx.putImageData(state,0,0)
+    }
+})
