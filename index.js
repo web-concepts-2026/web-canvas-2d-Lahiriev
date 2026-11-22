@@ -75,3 +75,6 @@ function state(onDraw, onIdle) {
     }
     return { next: handleState }
 }
+
+const clearButton = document.querySelector("#clear")
+clearButton.addEventListener("click", () => ctx.clearRect(0, 0, canvas.width, canvas.height))
