@@ -112,7 +112,6 @@ eraseButton.addEventListener("click", () => {
     stampButton.setAttribute("aria-pressed", stampPressed)
     colorElem.disabled = erasePressed
     if (erasePressed) {
-        
         ctx.strokeStyle = "#ffffff"
     } else {
         ctx.strokeStyle = colorElem.value
@@ -125,4 +124,5 @@ stampButton.addEventListener("click", () => {
     stampButton.setAttribute("aria-pressed", stampPressed)
     erasePressed = false
     eraseButton.setAttribute("aria-pressed", erasePressed)
+    colorElem.disabled = erasePressed
 })
