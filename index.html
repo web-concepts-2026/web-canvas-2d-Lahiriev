@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Canvas practice</title>
-  <style></style>
+  <link rel="stylesheet" type="text/css" href="index.css">
 </head>
 <body>
   <form>
@@ -11,6 +11,8 @@
     <input type="range" id="width" value="4" min="1" max="25">
     <input type="button" id="clear" value="Clear">
     <input type="button" id="undo" value="Undo">
+    <input type="button" id="erase" value="Erase" aria-pressed="false">
+    <input type="button" id="stamp" value="Stamp" aria-pressed="false">
   </form>
   <canvas class="my-canvas"></canvas>
   <script src="index.js"></script>

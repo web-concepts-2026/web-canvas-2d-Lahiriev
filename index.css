@@ -1,0 +1,17 @@
+#erase {
+  cursor: pointer;
+}
+
+#erase[aria-pressed=true] {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+#stamp {
+  cursor: pointer;
+}
+
+#stamp[aria-pressed=true] {
+  background-color: #2563eb;
+  color: #ffffff;
+}

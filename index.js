@@ -1,6 +1,7 @@
 'use strict'
 const canvas = document.querySelector(".my-canvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
 
 ctx.canvas.width = 480;
 ctx.canvas.height = 320;
@@ -37,6 +38,11 @@ function onIdle(x, y) {
 
 const stateMachine = state(onDraw, onIdle)
 
+let stampPressed = false
+let erasePressed = false
+const img = new Image()
+img.src = "stamp.webp"
+
 window.addEventListener("mousemove", stateMachine.next);
 canvas.addEventListener("mousedown", stateMachine.next);
 window.addEventListener("mouseup", stateMachine.next);
@@ -50,7 +56,7 @@ function state(onDraw, onIdle) {
     let currentState = STATE.IDLE;
 
     function handleState(event) {
-        if (event.button === 0) {
+        if (event.button === 0 && !stampPressed) {
             switch(event.type) {
                 case "mousemove":
                     if (currentState === STATE.IDLE) {
@@ -69,10 +75,14 @@ function state(onDraw, onIdle) {
                 case "mousedown":
                     if (currentState === STATE.IDLE) {
                         captureCanvas();
-                        console.log(canvasStates[canvasStates.length - 1])
                         currentState = STATE.DRAW;
                     }
                     break;
+            }
+        } else if (event.button === 0 && stampPressed) {
+            if (event.type === "mousedown") {
+                captureCanvas();
+                ctx.drawImage(img, event.offsetX, event.offsetY, ctx.lineWidth*10, ctx.lineWidth*10)
             }
         }
     }
@@ -92,4 +102,27 @@ undoButton.addEventListener("click", () => {
         const state = canvasStates.pop()
         ctx.putImageData(state,0,0)
     }
+})
+
+const eraseButton = document.querySelector("#erase")
+eraseButton.addEventListener("click", () => {
+    erasePressed = eraseButton.getAttribute("aria-pressed") === "false"
+    eraseButton.setAttribute("aria-pressed", erasePressed)
+    stampPressed = false
+    stampButton.setAttribute("aria-pressed", stampPressed)
+    colorElem.disabled = erasePressed
+    if (erasePressed) {
+        
+        ctx.strokeStyle = "#ffffff"
+    } else {
+        ctx.strokeStyle = colorElem.value
+    }
+})
+
+const stampButton = document.querySelector("#stamp")
+stampButton.addEventListener("click", () => {
+    stampPressed = stampButton.getAttribute("aria-pressed") === "false"
+    stampButton.setAttribute("aria-pressed", stampPressed)
+    erasePressed = false
+    eraseButton.setAttribute("aria-pressed", erasePressed)
 })
